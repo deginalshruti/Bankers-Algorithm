@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm | Learning & Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">⚙</div>
+        <div>
+            <h1>Banker's Algorithm Simulator</h1>
+            <p>Operating Systems · Deadlock Avoidance Learning Lab</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('theory',this)">Learn</button>
+    <button onclick="showSection('input',this)">Input Matrices</button>
+    <button onclick="showSection('safety',this)">Safety Algorithm</button>
+    <button onclick="showSection('request',this)">Resource Request</button>
+</nav>
+
+<main>
+
+<section id="theory">
+    <div class="card hero">
+        <span class="pill">INTERACTIVE CLASSROOM PRACTICAL</span>
+        <h2>Understand. Calculate. Simulate.</h2>
+        <p>
+            Banker's Algorithm is a deadlock avoidance algorithm used by an
+            operating system to decide whether granting a resource request
+            will keep the system in a safe state.
+        </p>
+        <p>
+            Learn the concepts first, calculate the Need matrix, execute the
+            Safety Algorithm, and finally test a resource request.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>1. What is Deadlock?</h2>
+        <p>
+            Deadlock is a situation in which two or more processes wait
+            indefinitely for resources held by one another. As a result,
+            none of those processes can continue.
+        </p>
+        <h3>Four necessary conditions of deadlock</h3>
+        <div class="grid">
+            <div class="concept">
+                <strong>1. Mutual Exclusion</strong>
+                <p>A resource can be used by only one process at a time.</p>
+            </div>
+            <div class="concept">
+                <strong>2. Hold and Wait</strong>
+                <p>A process holds resources while waiting for additional resources.</p>
+            </div>
+            <div class="concept">
+                <strong>3. No Preemption</strong>
+                <p>Resources cannot be forcibly taken away from a process.</p>
+            </div>
+            <div class="concept">
+                <strong>4. Circular Wait</strong>
+                <p>Processes form a circular chain, each waiting for a resource held by the next.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. What is Deadlock Avoidance?</h2>
+        <p>
+            Deadlock avoidance means checking a resource request before
+            granting it. The operating system grants the request only if
+            the resulting system state remains safe.
+        </p>
+
+        <h2>3. What is Banker's Algorithm?</h2>
+        <p>
+            Banker's Algorithm is a deadlock avoidance method. It checks
+            whether the available resources are sufficient for processes
+            to finish in some order. That order is called a safe sequence.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>4. Important terms and formulas</h2>
+
+        <div class="grid">
+            <div class="concept"><strong>Allocation</strong><p>Resources currently allocated to each process.</p></div>
+            <div class="concept"><strong>Max</strong><p>Maximum resources each process may need.</p></div>
+            <div class="concept"><strong>Available</strong><p>Resources currently free in the system.</p></div>
+            <div class="concept"><strong>Need</strong><p>Additional resources required by each process to finish.</p></div>
+            <div class="concept"><strong>Work</strong><p>A temporary copy of Available used during the safety check.</p></div>
+            <div class="concept"><strong>Safe Sequence</strong><p>An order in which every process can complete.</p></div>
+        </div>
+
+        <div class="formula">Need = Max − Allocation</div>
+        <div class="formula">New Work = Old Work + Allocation of completed process</div>
+        <div class="formula">New Available = Available − Request</div>
+        <div class="formula">New Allocation = Allocation + Request</div>
+        <div class="formula">New Need = Need − Request</div>
+    </div>
+
+    <div class="card">
+        <h2>5. Classroom example</h2>
+        <p>We have five processes (P0–P4) and three resource types (A, B, C).</p>
+        <p>First, calculate Need. Next, check whether the system is safe. Finally, test a new request from P0.</p>
+        <button class="action" onclick="showSection('input',document.querySelectorAll('nav button')[1])">
+            Start Classroom Example →
+        </button>
+    </div>
+</section>
+
+<section id="input" class="hidden">
+    <div class="card">
+        <h2>Step 1 · Enter the system data</h2>
+        <p class="muted">The standard classroom example is preloaded. You can edit the values.</p>
+
+        <h3>Allocation Matrix</h3>
+        <div id="allocationTable"></div>
+
+        <h3>Maximum (Max) Matrix</h3>
+        <div id="maxTable"></div>
+
+        <h3>Initial Available Resources</h3>
+        <div id="availableTable"></div>
+
+        <button class="action" onclick="calculateNeed()">Calculate Need</button>
+        <button class="action secondary" onclick="resetAll()">Reset Example</button>
+
+        <div id="inputMessage"></div>
+    </div>
+
+    <div id="needCard" class="card hidden">
+        <h2>Step 2 · Calculate the Need Matrix</h2>
+        <div class="formula">Need[i][j] = Max[i][j] − Allocation[i][j]</div>
+
+        <div id="needCalculations"></div>
+
+        <h3>Complete Need Matrix</h3>
+        <div id="needTable"></div>
+
+        <div class="status good">
+            <strong>Need calculated successfully.</strong><br>
+            The Need matrix tells us how many additional resources each
+            process requires to complete.
+        </div>
+
+        <button class="action success" onclick="beginSafety()">
+            Continue to Safety Algorithm →
+        </button>
+    </div>
+</section>
+
+<section id="safety" class="hidden">
+    <div class="card">
+        <h2>Step 3 · Safety Algorithm</h2>
+
+        <p>
+            The algorithm checks whether all processes can finish in some
+            order using the resources currently available.
+        </p>
+
+        <div class="formula">If Need[i] ≤ Work, the process can finish.</div>
+        <div class="formula">After completion: Work = Work + Allocation[i]</div>
+
+        <div id="initialWork"></div>
+
+        <div class="progress">
+            <div id="safetyProgress"></div>
+        </div>
+
+        <div id="safetyStep" class="stepbox">
+            Click Start Safety Check to begin.
+        </div>
+
+        <div>
+            <button class="action" id="safetyStart" onclick="startSafety()">Start Safety Check</button>
+            <button class="action secondary" id="safetyPrev" onclick="previousSafety()" disabled>← Previous</button>
+            <button class="action" id="safetyNext" onclick="nextSafety()" disabled>Next Step →</button>
+            <button class="action success" id="safetyAuto" onclick="autoSafety()" disabled>▶ Auto Play</button>
+            <button class="action secondary" onclick="stopAuto()">Pause</button>
+        </div>
+
+        <div id="safetyFinal"></div>
+    </div>
+</section>
+
+<section id="request" class="hidden">
+    <div class="card">
+        <h2>Step 4 · Resource Request Algorithm</h2>
+
+        <p>
+            A process may request additional resources while it is running.
+            The operating system must check the request before granting it.
+        </p>
+
+        <p>
+            In this classroom example, P0 requests (0, 2, 0). You can change
+            the process and request values after completing the initial
+            Safety Algorithm.
+        </p>
+
+        <div class="status info">
+            <strong>Request conditions</strong>
+            <p>1. Request ≤ Need of the requesting process.</p>
+            <p>2. Request ≤ Available resources.</p>
+            <p>3. After temporary allocation, the resulting state must be safe.</p>
+        </div>
+
+        <h3>Enter Resource Request</h3>
+
+        <label>Process:</label>
+
+        <select id="requestProcess">
+            <option value="0">P0</option>
+            <option value="1">P1</option>
+            <option value="2">P2</option>
+            <option value="3">P3</option>
+            <option value="4">P4</option>
+        </select>
+
+        <p>Requested resources (A, B, C):</p>
+
+        <div class="request-inputs">
+            <label>A <input type="number" id="reqA" min="0" value="0"></label>
+            <label>B <input type="number" id="reqB" min="0" value="2"></label>
+            <label>C <input type="number" id="reqC" min="0" value="0"></label>
+        </div>
+
+        <br>
+
+        <button class="action" id="checkRequestButton" onclick="checkRequest()">
+            Check Request
+        </button>
+
+        <div id="requestResult"></div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    Banker's Algorithm Learning Lab · Operating Systems Practical
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
